@@ -1,0 +1,9 @@
+time,event_to_log_s,scene_diff,prompt_ms,predicted_ms,predicted_n,wall_ms,text
+16:30:07,6.86,0.0,6442.241,382.51,26,6857,"A white fan with a black handle is placed on a black stand, against a backdrop of a wall with a black object."
+16:30:30,9.79,27.2,7066.643,427.396,27,7532,"A person is holding a red and white fan in their hand, possibly preparing to blow air or use it for a specific purpose."
+16:30:45,10.17,27.2,7821.277,381.689,19,8242,"A fan is placed on a stand, with a black computer monitor visible in the background."
+16:30:58,11.37,37.3,8321.847,632.049,30,8982,"A room with a flat-screen monitor, a keyboard, and a white cable plugged into a wall outlet, set against a beige wall."
+16:31:20,17.57,34.1,8256.489,1046.38,44,9342,"A person is holding a black device with a handle, possibly a laptop, in their hand, which is placed on a stand with a white base. The background features a white fan and a wall with a door."
+16:31:30,11.45,15.7,9568.873,789.77,29,10389,"A person is holding a black mouse in their hand, possibly preparing to use it, and is positioned against a backdrop of a white fan."
+16:31:43,11.99,49.3,9358.394,613.777,29,10002,"A fan is placed on a stand, with a black object on the left side of the frame, and a monitor on the right side."
+16:31:53,16.54,16.0,9760.635,508.337,25,10301,"A white fan with a black handle is placed on a stand, which is placed on a surface with a dark background."

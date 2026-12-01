@@ -1,0 +1,10 @@
+image_max_tokens,run,prompt_n,prompt_ms,predicted_n,predicted_ms,wall_ms,text
+64,1,150,5822.112,17,200.64,6052.8,"A fan is placed on a desk, with a computer monitor in the background."
+64,2,150,6600.025,17,210.508,6841.3,"A fan is placed on a desk, with a computer monitor in the background."
+64,3,150,7139.123,17,221.436,7393.3,"A fan is placed on a desk, with a computer monitor in the background."
+256,1,216,11821.413,18,271.319,12139.1,"A white fan is placed on a desk, with a computer monitor in the background."
+256,2,216,12267.558,18,271.797,12590.3,"A white fan is placed on a desk, with a computer monitor in the background."
+256,3,216,12443.055,18,271.548,12765.7,"A white fan is placed on a desk, with a computer monitor in the background."
+1024,1,878,57070.118,18,375.977,57593.4,"A white fan is placed on a desk, with a computer monitor in the background."
+1024,2,878,60839.496,18,403.109,61389.4,"A white fan is placed on a desk, with a computer monitor in the background."
+1024,3,878,64046.782,18,435.472,64629.9,"A white fan is placed on a desk, with a computer monitor in the background."

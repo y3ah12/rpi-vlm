@@ -1,0 +1,15 @@
+{
+  "duration_s": 140.3,
+  "frames": 2104,
+  "avg_fps": 15.0,
+  "vlm_calls": 1,
+  "vlm_errors": 0,
+  "call_ratio_percent": 0.048,
+  "avg_event_to_log_s": 6.9,
+  "avg_prompt_ms (image+question)": 6581.2,
+  "avg_predicted_ms (text generation)": 311.0,
+  "avg_request_ms": 6930.1,
+  "text_log_bytes": 88,
+  "video_bytes_estimate (all frames as JPEG)": 127296208,
+  "data_reduction_x": 1446548
+}

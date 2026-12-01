@@ -1,0 +1,2 @@
+time,event_to_log_s,scene_diff,prompt_ms,predicted_ms,predicted_n,wall_ms,text
+16:27:01,6.94,0.0,6581.219,311.006,21,6930,"A white fan with a black handle is placed on a desk, with a black computer mouse nearby."

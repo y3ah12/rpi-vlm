@@ -1,0 +1,6 @@
+time,event_to_log_s,scene_diff,prompt_ms,predicted_ms,predicted_n,wall_ms,text
+16:34:57,7.57,0.0,7170.114,363.57,23,7567,"A fan is placed on a stand, which is attached to a wall, and is placed on a table."
+16:35:13,11.30,34.9,7412.327,1186.708,52,8635,"A hand is holding a fan, which is red and white, and is placed on a stand, suggesting it's being used for cooling purposes. The background features a television and a wall, indicating a room with a focus on a television and a wall."
+16:35:25,10.67,28.7,8594.341,514.639,17,9138,"A fan is placed on a stand, with a black wall in the background."
+16:35:39,12.34,19.7,9507.411,802.515,29,10340,"A clear, transparent water bottle with a white base is placed on a desk, possibly in a workspace or a room with a dark background."
+16:35:55,12.73,12.6,9488.968,676.696,25,10204,"A white fan with a black fan cover is placed on a stand, and a black object is visible in the background."
