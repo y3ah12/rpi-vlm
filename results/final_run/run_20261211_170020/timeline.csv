@@ -1,0 +1,11 @@
+t_event_s,t_sent_s,t_logged_s,event_to_log_s,score,prompt_ms,predicted_ms,request_ms,text
+0.04,0.04,8.12,8.08,0.000,7648.799,254.149,7939,A close-up shot of a cloudy sky with a faint shadow.
+12.91,13.24,21.38,8.46,0.945,7768.879,298.748,8096,A person is holding a white object on a table.
+13.58,21.54,29.61,16.04,0.948,7757.075,258.947,8041,A white and blue mouse is on a flat surface.
+30.16,30.49,38.52,8.36,0.759,7698.664,266.953,7992,A hand is holding a white device on a wooden surface.
+45.75,46.08,54.45,8.70,0.859,7757.897,548.257,8333,"A hand is holding a white paper, and it's being used to make a sign."
+47.74,54.70,63.59,15.86,0.914,8534.889,293.952,8856,A person is writing on a piece of paper on a table.
+61.01,63.66,73.42,12.42,0.892,9359.66,340.963,9729,A person is holding a smartphone displaying time on the screen.
+68.30,73.61,84.06,15.75,0.661,9731.595,649.428,10409,A person is holding a smartphone with a pink screen and a white paper on the table.
+78.59,84.22,94.49,15.90,0.700,9811.773,392.95,10232,Two white smartphones are placed on a wooden surface.
+94.84,95.17,105.45,10.61,0.723,9864.838,354.686,10245,A white smartphone is placed on a table.

@@ -1,0 +1,439 @@
+{
+  "periodic": {
+    "calls": 10,
+    "detected": 6,
+    "missed": 0,
+    "detected_discrete": 4,
+    "detected_continuous": 2,
+    "extra_calls": 3,
+    "mean_delay_s": 5.4,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        7.036999999999999
+      ],
+      [
+        2,
+        "discrete",
+        2.0569999999999986
+      ],
+      [
+        3,
+        "continuous",
+        7.094000000000001
+      ],
+      [
+        4,
+        "continuous",
+        9.131
+      ],
+      [
+        5,
+        "discrete",
+        1.1479999999999961
+      ],
+      [
+        6,
+        "discrete",
+        6.185000000000002
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      19.0,
+      29.1,
+      39.1,
+      49.1,
+      59.1,
+      69.1,
+      79.1,
+      89.2,
+      99.2
+    ]
+  },
+  "pixel@5": {
+    "calls": 6,
+    "detected": 4,
+    "missed": 2,
+    "detected_discrete": 3,
+    "detected_continuous": 1,
+    "extra_calls": 1,
+    "mean_delay_s": 5.8,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        4.251999999999999
+      ],
+      [
+        2,
+        "discrete",
+        2.9209999999999994
+      ],
+      [
+        3,
+        "continuous",
+        null
+      ],
+      [
+        4,
+        "continuous",
+        8.066999999999993
+      ],
+      [
+        5,
+        "discrete",
+        8.049000000000007
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      16.3,
+      29.9,
+      37.0,
+      68.1,
+      86.0
+    ]
+  },
+  "pixel_to@5": {
+    "calls": 9,
+    "detected": 5,
+    "missed": 1,
+    "detected_discrete": 3,
+    "detected_continuous": 2,
+    "extra_calls": 3,
+    "mean_delay_s": 4.7,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        4.251999999999999
+      ],
+      [
+        2,
+        "discrete",
+        2.9209999999999994
+      ],
+      [
+        3,
+        "continuous",
+        6.362000000000002
+      ],
+      [
+        4,
+        "continuous",
+        2.4309999999999974
+      ],
+      [
+        5,
+        "discrete",
+        7.451999999999998
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      16.3,
+      29.9,
+      37.0,
+      48.4,
+      55.4,
+      62.4,
+      69.5,
+      85.5
+    ]
+  },
+  "pixel@8": {
+    "calls": 4,
+    "detected": 3,
+    "missed": 3,
+    "detected_discrete": 2,
+    "detected_continuous": 1,
+    "extra_calls": 0,
+    "mean_delay_s": 7.0,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        null
+      ],
+      [
+        2,
+        "discrete",
+        4.977
+      ],
+      [
+        3,
+        "continuous",
+        null
+      ],
+      [
+        4,
+        "continuous",
+        8.066999999999993
+      ],
+      [
+        5,
+        "discrete",
+        8.049000000000007
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      32.0,
+      68.1,
+      86.0
+    ]
+  },
+  "pixel_to@8": {
+    "calls": 7,
+    "detected": 4,
+    "missed": 2,
+    "detected_discrete": 2,
+    "detected_continuous": 2,
+    "extra_calls": 2,
+    "mean_delay_s": 6.4,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        null
+      ],
+      [
+        2,
+        "discrete",
+        4.977
+      ],
+      [
+        3,
+        "continuous",
+        6.561999999999998
+      ],
+      [
+        4,
+        "continuous",
+        5.947000000000003
+      ],
+      [
+        5,
+        "discrete",
+        8.049000000000007
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      32.0,
+      48.6,
+      55.6,
+      65.9,
+      73.0,
+      86.0
+    ]
+  },
+  "semantic@0.3": {
+    "calls": 11,
+    "detected": 5,
+    "missed": 1,
+    "detected_discrete": 3,
+    "detected_continuous": 2,
+    "extra_calls": 5,
+    "mean_delay_s": 3.8,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        4.317
+      ],
+      [
+        2,
+        "discrete",
+        2.2570000000000014
+      ],
+      [
+        3,
+        "continuous",
+        2.186
+      ],
+      [
+        4,
+        "continuous",
+        6.742999999999995
+      ],
+      [
+        5,
+        "discrete",
+        3.3400000000000034
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      16.3,
+      29.3,
+      36.6,
+      44.2,
+      51.5,
+      58.8,
+      66.7,
+      74.0,
+      81.3,
+      88.6
+    ]
+  },
+  "semantic@0.5": {
+    "calls": 10,
+    "detected": 5,
+    "missed": 1,
+    "detected_discrete": 3,
+    "detected_continuous": 2,
+    "extra_calls": 4,
+    "mean_delay_s": 4.6,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        4.317
+      ],
+      [
+        2,
+        "discrete",
+        6.569000000000003
+      ],
+      [
+        3,
+        "continuous",
+        2.186
+      ],
+      [
+        4,
+        "continuous",
+        6.742999999999995
+      ],
+      [
+        5,
+        "discrete",
+        3.3400000000000034
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      16.3,
+      33.6,
+      44.2,
+      51.5,
+      58.8,
+      66.7,
+      74.0,
+      81.3,
+      88.6
+    ]
+  },
+  "semantic@0.7": {
+    "calls": 8,
+    "detected": 4,
+    "missed": 2,
+    "detected_discrete": 2,
+    "detected_continuous": 2,
+    "extra_calls": 3,
+    "mean_delay_s": 2.2,
+    "per_event": [
+      [
+        1,
+        "discrete",
+        4.317
+      ],
+      [
+        2,
+        "discrete",
+        null
+      ],
+      [
+        3,
+        "continuous",
+        2.8459999999999965
+      ],
+      [
+        4,
+        "continuous",
+        1.1030000000000015
+      ],
+      [
+        5,
+        "discrete",
+        0.6839999999999975
+      ],
+      [
+        6,
+        "discrete",
+        null
+      ]
+    ],
+    "trigger_times": [
+      9.0,
+      16.3,
+      44.8,
+      53.5,
+      61.1,
+      68.7,
+      78.7,
+      86.0
+    ]
+  },
+  "_settings": {
+    "session": "/home/yewon/edge-vlm/sessions/20261211_145331",
+    "model": "/home/yewon/edge-vlm/models/mobilenet_v2_1.0_224.tflite",
+    "vlm_busy": 7.0,
+    "window": 12.0,
+    "period": 10.0,
+    "diff_th": "5,8",
+    "stable_th": 4.0,
+    "stable_sec": 1.0,
+    "max_wait": 5.0,
+    "sem_every": 5,
+    "sem_th": "0.3,0.5,0.7",
+    "sem_confirm": 2,
+    "sem_smooth": 1,
+    "norm": true,
+    "stabilize": true,
+    "start": 9.0,
+    "show_triggers": false,
+    "save_frames": false,
+    "vlm": false,
+    "no_cache": false,
+    "semantic_thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "mobilenet_ms": 12.6
+  }
+}

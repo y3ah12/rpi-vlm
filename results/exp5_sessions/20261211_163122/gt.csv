@@ -1,0 +1,7 @@
+event,t_sec,kind,instruction
+1,12,discrete,"PUT the MOUSE on the desk, then remove your hand"
+2,27,discrete,"PUT the PHONE next to the mouse, then remove your hand"
+3,42,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving"
+4,60,continuous,"Without stopping, PICK UP the PHONE and tap the screen"
+5,78,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand"
+6,93,discrete,"REMOVE the MOUSE, then remove your hand"

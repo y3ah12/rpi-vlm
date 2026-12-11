@@ -1,18 +1,31 @@
 """
-Edge VLM real-time timeline (Raspberry Pi 5 + USB camera + llama-server)
+Edge VLM 실시간 타임라인 (Raspberry Pi 5 + llama-server)
 
-- 카메라 영상을 실시간으로 화면에 띄움
-- 장면 변화를 감지하고, 화면이 안정되면 VLM(llama-server)에 프레임을 보냄
-- VLM 설명을 타임라인 로그(CSV)로 저장하고 화면 하단에 표시
-- 종료(q 또는 Ctrl+C) 시 측정 요약(summary JSON) 저장
+장면 변화를 판단해 필요할 때만 VLM(llama-server)을 호출하고, 설명을 타임라인 로그로 남김.
+  - 호출 판단(기본): MobileNetV2 의미 특징 거리 (실험 5 결과, 기준 0.5)
+  - 선택: 픽셀 변화(pixel) / 픽셀 + 최대 대기(pixel_timeout)
 
-실행 전: llama-server 가 127.0.0.1:8080 에서 실행 중이어야 함
+입력
+  카메라(기본)             : python timeline.py
+  녹화 영상(실시간 재생)    : python timeline.py --video ~/edge-vlm/sessions/<세션>
+    - 녹화 시각대로 실시간 속도로 재생하며 실제 VLM을 호출 (추가 녹화 불필요)
+    - 세션에 gt.csv가 있으면 정답 사건과 비교해 검출/지연도 계산
+
+화면: SSH에서 파이 화면에 띄우려면 앞에 DISPLAY=:0 XAUTHORITY=$HOME/.Xauthority 를 붙임. --no-display로 끌 수 있음.
+결과: ~/edge-vlm/logs/run_<시각>/ 에 timeline.csv, summary.json, screen.mp4, frames/
+종료: q 또는 Ctrl+C (녹화 영상은 끝나면 자동 종료)
+
+먼저 llama-server를 켜 둘 것:
+  ~/llama.cpp/build/bin/llama-server -hf ggml-org/SmolVLM2-256M-Video-Instruct-GGUF \
+    --image-max-tokens 64 --host 127.0.0.1 --port 8080 -t 4 -c 4096
 """
+import argparse
 import base64
 import csv
 import datetime
 import json
 import os
+import re
 import textwrap
 import threading
 import time
@@ -21,119 +34,239 @@ import urllib.request
 import cv2
 import numpy as np
 
-# ---------------- 설정 ----------------
-SERVER = "http://127.0.0.1:8080/v1/chat/completions"
-PROMPT = "Describe what is happening in this image in one short sentence."
-MAX_TOKENS = 60
+p = argparse.ArgumentParser()
+p.add_argument("--video", help="녹화 세션 폴더 (video.mp4, frames.csv). 없으면 카메라")
+p.add_argument("--policy", default="semantic", choices=["semantic", "pixel", "pixel_timeout"])
+p.add_argument("--sem-th", type=float, default=0.5)
+p.add_argument("--sem-every", type=int, default=5)
+p.add_argument("--sem-confirm", type=int, default=2)
+p.add_argument("--diff-th", type=float, default=5.0)
+p.add_argument("--stable-th", type=float, default=4.0)
+p.add_argument("--stable-sec", type=float, default=1.0)
+p.add_argument("--max-wait", type=float, default=5.0)
+p.add_argument("--window", type=float, default=12.0, help="정답 비교 시 사건 후 이 시간 안의 호출을 검출로 인정")
+p.add_argument("--model", default=os.path.expanduser("~/edge-vlm/models/mobilenet_v2_1.0_224.tflite"))
+p.add_argument("--server", default="http://127.0.0.1:8080/v1/chat/completions")
+p.add_argument("--prompt", default="Describe what is happening in this image in one short sentence of at most 15 words.")
+p.add_argument("--max-tokens", type=int, default=30, help="VLM 설명 최대 길이(토큰)")
+p.add_argument("--no-display", action="store_true")
+p.add_argument("--no-record", action="store_true")
+args = p.parse_args()
 
-DIFF_THRESH = 12.0    # 마지막으로 설명한 장면과의 평균 차이(0~255)가 이보다 크면 '장면 변화'
-STABLE_THRESH = 4.0   # 연속 프레임 간 차이가 이보다 작으면 '화면이 멈춤(안정)'
-STABLE_SEC = 1.0      # 변화 후 이 시간(초)만큼 안정되면 VLM 호출
-SHOW_ENTRIES = 3      # 화면 하단에 보여줄 최근 로그 수
-FULLSCREEN = True     # 파이 화면에 전체 화면으로 표시 (False면 일반 창)
-WIN = "Edge VLM Timeline"
-RECORD = True         # 화면(상태 바 + 타임라인 포함)을 mp4로 녹화
-CAM_FPS = 15          # 카메라/녹화 프레임레이트
-
-OUT_DIR = os.path.expanduser("~/edge-vlm/logs")
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-FRAME_DIR = os.path.join(OUT_DIR, f"frames_{STAMP}")   # VLM에 보낸 사진
-os.makedirs(FRAME_DIR, exist_ok=True)
-CSV_PATH = os.path.join(OUT_DIR, f"timeline_{STAMP}.csv")
-SUMMARY_PATH = os.path.join(OUT_DIR, f"summary_{STAMP}.json")
-VIDEO_PATH = os.path.join(OUT_DIR, f"screen_{STAMP}.mp4")
+OUT = os.path.expanduser(f"~/edge-vlm/logs/run_{STAMP}")
+os.makedirs(os.path.join(OUT, "frames"), exist_ok=True)
+WIN = "Edge VLM Timeline"
+SHOW = 3
 
 
-# ---------------- 카메라 ----------------
-def open_cam():
-    cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
-    cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-    cap.set(cv2.CAP_PROP_FPS, CAM_FPS)
-    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-    return cap
+# ---------------- 입력 ----------------
+class CameraSource:
+    def __init__(self):
+        self.cap = self._open()
+        self.t0 = time.time()
+        for _ in range(10):
+            self.cap.read()
+
+    @staticmethod
+    def _open():
+        cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        cap.set(cv2.CAP_PROP_FPS, 15)
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        return cap
+
+    def read(self):
+        for attempt in range(6):
+            ok, f = self.cap.read()
+            if ok:
+                return f, time.time() - self.t0
+            if attempt % 3 == 2:
+                self.cap.release(); time.sleep(1); self.cap = self._open()
+        return None, None
+
+    def release(self):
+        self.cap.release()
+
+
+class VideoSource:
+    """녹화 영상을 녹화 당시 시각대로 실시간 재생"""
+    def __init__(self, session):
+        self.cap = cv2.VideoCapture(os.path.join(session, "video.mp4"))
+        with open(os.path.join(session, "frames.csv")) as f:
+            self.times = [float(r["t_sec"]) for r in csv.DictReader(f)]
+        self.k = 0
+        self.t0 = time.time()
+        self.lag = 0.0
+
+    def read(self):
+        ok, f = self.cap.read()
+        if not ok or self.k >= len(self.times):
+            return None, None
+        t = self.times[self.k]
+        self.k += 1
+        wait = self.t0 + t - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        else:
+            self.lag = max(self.lag, -wait)
+        return f, t
+
+    def release(self):
+        self.cap.release()
+
+
+# ---------------- 장면 판단 ----------------
+def norm_bgr(frame):
+    f = frame.astype(np.float32)
+    m = f.reshape(-1, 3).mean(0) + 1e-6
+    f = f * (m.mean() / m)
+    return np.clip(f * (128.0 / (f.mean() + 1e-6)), 0, 255).astype(np.uint8)
+
+
+class Embedder:
+    def __init__(self, path):
+        try:
+            import tflite_runtime.interpreter as tfl
+        except ImportError:
+            from ai_edge_litert import interpreter as tfl
+        self.it = tfl.Interpreter(model_path=path, num_threads=2)
+        self.it.allocate_tensors()
+        self.inp = self.it.get_input_details()[0]
+        self.out = self.it.get_output_details()[0]
+        self.size = tuple(int(v) for v in self.inp["shape"][1:3])
+        self.ms = []
+
+    def __call__(self, frame):
+        x = cv2.resize(cv2.cvtColor(norm_bgr(frame), cv2.COLOR_BGR2RGB), self.size[::-1])
+        x = x.astype(np.uint8) if self.inp["dtype"] == np.uint8 else x.astype(np.float32) / 127.5 - 1.0
+        t0 = time.time()
+        self.it.set_tensor(self.inp["index"], x[None])
+        self.it.invoke()
+        y = self.it.get_tensor(self.out["index"]).reshape(-1).astype(np.float32)
+        self.ms.append((time.time() - t0) * 1000)
+        if self.out["dtype"] == np.uint8:
+            sc, zp = self.out["quantization"]
+            y = (y - zp) * sc
+        return y / (np.linalg.norm(y) + 1e-8)
 
 
 def small_gray(frame):
-    g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    g = cv2.resize(g, (160, 120))
-    return cv2.GaussianBlur(g, (5, 5), 0)
+    g = cv2.GaussianBlur(cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (160, 120)), (5, 5), 0)
+    gf = g.astype(np.float32)
+    return np.clip(gf * (128.0 / (gf.mean() + 1e-6)), 0, 255).astype(np.uint8)
 
 
-def diff(a, b):
+def gdiff(a, b):
     return float(np.mean(cv2.absdiff(a, b)))
 
 
-# ---------------- VLM 호출 ----------------
+class SemanticTrigger:
+    def __init__(self):
+        self.emb = Embedder(args.model)
+        self.ref = None
+        self.over = 0
+        self.k = 0
+        self.change_start = None
+        self.score = 0.0
+
+    def update(self, frame, t, busy):
+        """호출해야 하면 (사건 시작 시각) 반환"""
+        self.k += 1
+        if self.ref is None:
+            self.ref = self.emb(frame)
+            return t
+        if self.k % args.sem_every:
+            return None
+        e = self.emb(frame)
+        self.score = 1 - float(np.dot(e, self.ref))
+        if self.score > args.sem_th:
+            self.over += 1
+            self.change_start = self.change_start if self.change_start is not None else t
+        else:
+            self.over, self.change_start = 0, None
+        if self.over >= args.sem_confirm and not busy:
+            start, self.ref, self.over, self.change_start = self.change_start, e, 0, None
+            return start
+        return None
+
+
+class PixelTrigger:
+    def __init__(self, timeout):
+        self.timeout = timeout
+        self.ref = self.prev = None
+        self.change_start = self.stable_since = None
+        self.score = 0.0
+
+    def update(self, frame, t, busy):
+        g = small_gray(frame)
+        motion = gdiff(g, self.prev) if self.prev is not None else 0.0
+        self.prev = g
+        if self.ref is None:
+            self.ref = g
+            return t
+        self.score = gdiff(g, self.ref)
+        if self.score > args.diff_th:
+            self.change_start = self.change_start if self.change_start is not None else t
+            self.stable_since = (self.stable_since if self.stable_since is not None else t) \
+                if motion < args.stable_th else None
+            fire = self.stable_since is not None and t - self.stable_since >= args.stable_sec
+            if self.timeout and t - self.change_start >= args.max_wait:
+                fire = True
+            if fire and not busy:
+                start = self.change_start
+                self.ref, self.change_start, self.stable_since = g, None, None
+                return start
+        else:
+            self.change_start = self.stable_since = None
+        return None
+
+
+# ---------------- VLM 호출 (백그라운드) ----------------
+lock = threading.Lock()
+state = {"busy": False, "entries": [], "rows": [], "errors": 0}
+csv_f = open(os.path.join(OUT, "timeline.csv"), "w", newline="", encoding="utf-8")
+writer = csv.writer(csv_f)
+writer.writerow(["t_event_s", "t_sent_s", "t_logged_s", "event_to_log_s", "score",
+                 "prompt_ms", "predicted_ms", "request_ms", "text"])
+
+
 def ask_vlm(frame):
     ok, jpg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
-    b64 = base64.b64encode(jpg.tobytes()).decode()
-    body = {
-        "messages": [{
-            "role": "user",
-            "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}},
-                {"type": "text", "text": PROMPT},
-            ],
-        }],
-        "max_tokens": MAX_TOKENS,
-        "temperature": 0.2,
-    }
-    req = urllib.request.Request(
-        SERVER, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
-    )
+    body = {"messages": [{"role": "user", "content": [
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpg.tobytes()).decode()}},
+        {"type": "text", "text": args.prompt}]}],
+        "max_tokens": args.max_tokens, "temperature": 0, "cache_prompt": False}
+    req = urllib.request.Request(args.server, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=180) as r:
         res = json.load(r)
-    wall_ms = (time.time() - t0) * 1000
-    text = res["choices"][0]["message"]["content"].strip().replace("\n", " ")
     tm = res.get("timings", {})
-    return {
-        "text": text,
-        "prompt_ms": tm.get("prompt_ms"),        # 이미지 + 질문 처리
-        "predicted_ms": tm.get("predicted_ms"),  # 글 생성
-        "predicted_n": tm.get("predicted_n"),    # 생성 토큰 수
-        "wall_ms": wall_ms,
-        "jpg_bytes": len(jpg),
-    }
+    text = res["choices"][0]["message"]["content"].strip().replace("\n", " ")
+    m = re.search(r"^(.+?[.!?])(\s|$)", text)          # 첫 문장만 남김 (가독성)
+    text = m.group(1) if m else text.rstrip(" ,") + "..."
+    return (text,
+            tm.get("prompt_ms"), tm.get("predicted_ms"), (time.time() - t0) * 1000, len(jpg))
 
 
-# ---------------- 공유 상태 ----------------
-lock = threading.Lock()
-state = {"busy": False, "entries": [], "calls": 0, "errors": 0}
-stats = {"latency": [], "prompt_ms": [], "predicted_ms": [], "wall_ms": [],
-         "text_bytes": 0, "jpg_bytes": []}
-
-csv_file = open(CSV_PATH, "w", newline="", encoding="utf-8")
-writer = csv.writer(csv_file)
-writer.writerow(["time", "event_to_log_s", "scene_diff", "prompt_ms",
-                 "predicted_ms", "predicted_n", "wall_ms", "text"])
-
-
-def worker(frame, t_change, score):
-    sent = datetime.datetime.now().strftime("%H%M%S")
-    cv2.imwrite(os.path.join(FRAME_DIR, f"{sent}.jpg"), frame)   # VLM 입력 사진 보관
+def worker(frame, t_event, t_sent, score, clock):
+    cv2.imwrite(os.path.join(OUT, "frames", f"{t_sent:07.2f}s.jpg"), frame)
     try:
-        r = ask_vlm(frame)
-        t_log = time.time()
-        latency = t_log - t_change
-        clock = datetime.datetime.now().strftime("%H:%M:%S")
+        text, pms, gms, rms, nbytes = ask_vlm(frame)
+        t_logged = clock()
+        row = {"t_event": t_event, "t_sent": t_sent, "t_logged": t_logged, "lat": t_logged - t_event,
+               "score": score, "prompt_ms": pms, "predicted_ms": gms, "request_ms": rms,
+               "text": text, "jpg_bytes": nbytes}
         with lock:
-            state["entries"].append(f"[{clock}] {r['text']}")
-            state["calls"] += 1
-            stats["latency"].append(latency)
-            stats["wall_ms"].append(r["wall_ms"])
-            stats["jpg_bytes"].append(r["jpg_bytes"])
-            stats["text_bytes"] += len(r["text"].encode())
-            if r["prompt_ms"] is not None:
-                stats["prompt_ms"].append(r["prompt_ms"])
-            if r["predicted_ms"] is not None:
-                stats["predicted_ms"].append(r["predicted_ms"])
-            writer.writerow([clock, f"{latency:.2f}", f"{score:.1f}", r["prompt_ms"],
-                             r["predicted_ms"], r["predicted_n"], f"{r['wall_ms']:.0f}", r["text"]])
-            csv_file.flush()
-        print(f"[{clock}] ({latency:.1f}s, diff {score:.1f}) {r['text']}", flush=True)
+            state["rows"].append(row)
+            state["entries"].append(f"[{t_logged:6.1f}s] {text}")
+            writer.writerow([f"{t_event:.2f}", f"{t_sent:.2f}", f"{t_logged:.2f}", f"{row['lat']:.2f}",
+                             f"{score:.3f}", pms, gms, f"{rms:.0f}", text])
+            csv_f.flush()
+        print(f"[{t_logged:6.1f}s] (+{row['lat']:.1f}s, score {score:.2f}) {text}", flush=True)
     except Exception as e:
         with lock:
             state["errors"] += 1
@@ -143,170 +276,140 @@ def worker(frame, t_change, score):
             state["busy"] = False
 
 
-def trigger(frame, t_change, score):
+# ---------------- 화면 ----------------
+def draw(frame, t, score, n, fps):
+    v = frame.copy()
+    h, w = v.shape[:2]
     with lock:
-        if state["busy"]:
-            return False
-        state["busy"] = True
-    threading.Thread(target=worker, args=(frame.copy(), t_change, score), daemon=True).start()
-    return True
-
-
-# ---------------- 화면 표시 ----------------
-def draw(frame, scene, n_frames, fps):
-    view = frame.copy()
-    h, w = view.shape[:2]
-    with lock:
-        busy, calls = state["busy"], state["calls"]
-        entries = state["entries"][-SHOW_ENTRIES:]
-
-    # 상단 상태 바
-    cv2.rectangle(view, (0, 0), (w, 26), (0, 0, 0), -1)
-    status = f"VLM: {'thinking...' if busy else 'idle'} | diff {scene:4.1f} | calls {calls}/{n_frames} frames | {fps:4.1f} fps"
-    cv2.putText(view, status, (8, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.45,
-                (0, 200, 255) if busy else (180, 255, 180), 1, cv2.LINE_AA)
-
-    # 하단 타임라인
-    lines = []
-    for e in entries:
-        lines += textwrap.wrap(e, 78)[:2]
+        busy, calls, entries = state["busy"], len(state["rows"]), state["entries"][-SHOW:]
+    cv2.rectangle(v, (0, 0), (w, 26), (0, 0, 0), -1)
+    th = args.sem_th if args.policy == "semantic" else args.diff_th
+    cv2.putText(v, f"{args.policy} {score:.2f}/{th:g} | VLM {'thinking' if busy else 'idle'} | "
+                   f"calls {calls}/{n} | {fps:4.1f} fps | t {t:5.1f}s",
+                (8, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 200, 255) if busy else (180, 255, 180), 1, cv2.LINE_AA)
+    lines = [l for e in entries for l in textwrap.wrap(e, 78)[:2]]
     if lines:
-        box_h = 10 + 18 * len(lines)
-        overlay = view.copy()
-        cv2.rectangle(overlay, (0, h - box_h), (w, h), (0, 0, 0), -1)
-        view = cv2.addWeighted(overlay, 0.6, view, 0.4, 0)
-        for i, line in enumerate(lines):
-            cv2.putText(view, line, (8, h - box_h + 20 + 18 * i), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.42, (255, 255, 255), 1, cv2.LINE_AA)
-    return view
+        bh = 10 + 18 * len(lines)
+        ov = v.copy()
+        cv2.rectangle(ov, (0, h - bh), (w, h), (0, 0, 0), -1)
+        v = cv2.addWeighted(ov, 0.6, v, 0.4, 0)
+        for i, l in enumerate(lines):
+            cv2.putText(v, l, (8, h - bh + 20 + 18 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.42,
+                        (255, 255, 255), 1, cv2.LINE_AA)
+    return v
 
 
-# ---------------- 창 관리 ----------------
-def make_window():
-    cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
-    if FULLSCREEN:
-        cv2.setWindowProperty(WIN, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
-
-
-def window_closed():
-    try:
-        return cv2.getWindowProperty(WIN, cv2.WND_PROP_VISIBLE) < 1
-    except cv2.error:
-        return True
-
-
-# ---------------- 메인 루프 ----------------
+# ---------------- 메인 ----------------
 def main():
-    make_window()
-    cap = open_cam()
-    ref = prev = None
-    change_start = stable_since = None
-    n_frames, fails = 0, 0
-    scene, fps, t_fps, fps_count = 0.0, 0.0, time.time(), 0
-    t_start = time.time()
-    video = None
-    print(f"log: {CSV_PATH}", flush=True)
-
+    src = VideoSource(os.path.expanduser(args.video)) if args.video else CameraSource()
+    trig = SemanticTrigger() if args.policy == "semantic" else PixelTrigger(args.policy == "pixel_timeout")
+    clock = (lambda: time.time() - src.t0)
+    display = not args.no_display
+    if display:
+        cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
+    video, n, fps, fc, tf = None, 0, 0.0, 0, time.time()
+    print(f"policy: {args.policy} | input: {args.video or 'camera'} | out: {OUT}", flush=True)
     try:
         while True:
-            ok, frame = cap.read()
-            if not ok:
-                fails += 1
-                print(f"frame read failed ({fails}), retrying...", flush=True)
-                if fails % 3 == 0:
-                    cap.release(); time.sleep(1); cap = open_cam()
-                continue
-            fails = 0
-            n_frames += 1
-            if n_frames <= 10:          # 카메라 노출 안정화
-                continue
-
-            now = time.time()
-            g = small_gray(frame)
-            motion = diff(g, prev) if prev is not None else 0.0
-            prev = g
-
-            if ref is None:             # 시작 장면 설명
-                if trigger(frame, now, 0.0):
-                    ref = g
-            else:
-                scene = diff(g, ref)
-                if scene > DIFF_THRESH:
-                    change_start = change_start or now
-                    if motion < STABLE_THRESH:
-                        stable_since = stable_since or now
-                        if now - stable_since >= STABLE_SEC and trigger(frame, change_start, scene):
-                            ref = g
-                            change_start = stable_since = None
-                    else:
-                        stable_since = None
-                else:
-                    change_start = stable_since = None
-
-            fps_count += 1
-            if now - t_fps >= 1.0:
-                fps, fps_count, t_fps = fps_count / (now - t_fps), 0, now
-
-            view = draw(frame, scene, n_frames, fps)
-            if RECORD:
-                if video is None:
-                    h, w = view.shape[:2]
-                    video = cv2.VideoWriter(VIDEO_PATH, cv2.VideoWriter_fourcc(*"mp4v"), CAM_FPS, (w, h))
-                video.write(view)
-            if window_closed():         # 창이 닫히면 다시 띄움 (종료는 Ctrl+C)
-                make_window()
-            cv2.imshow(WIN, view)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            frame, t = src.read()
+            if frame is None:
                 break
+            n += 1
+            with lock:
+                busy = state["busy"]
+            t_event = trig.update(frame, t, busy)
+            if t_event is not None:
+                with lock:
+                    state["busy"] = True
+                threading.Thread(target=worker, args=(frame.copy(), t_event, t, trig.score, clock),
+                                 daemon=True).start()
+            fc += 1
+            if time.time() - tf >= 1:
+                fps, fc, tf = fc / (time.time() - tf), 0, time.time()
+            if display or not args.no_record:
+                view = draw(frame, t, trig.score, n, fps)
+                if not args.no_record:
+                    if video is None:
+                        hh, ww = view.shape[:2]
+                        video = cv2.VideoWriter(os.path.join(OUT, "screen.mp4"),
+                                                cv2.VideoWriter_fourcc(*"mp4v"), 15, (ww, hh))
+                    video.write(view)
+                if display:
+                    cv2.imshow(WIN, view)
+                    if cv2.waitKey(1) & 0xFF == ord("q"):
+                        break
     except KeyboardInterrupt:
         pass
     finally:
-        cap.release()
+        duration = clock()
+        src.release()
         if video is not None:
             video.release()
-            print(f"video: {VIDEO_PATH}", flush=True)
-        cv2.destroyAllWindows()
-        # 진행 중인 VLM 호출이 끝날 때까지 잠깐 대기
-        for _ in range(60):
+        if display:
+            cv2.destroyAllWindows()
+        for _ in range(60):                 # 진행 중인 VLM 응답 대기
             with lock:
                 if not state["busy"]:
                     break
             time.sleep(1)
-        csv_file.close()
-        write_summary(time.time() - t_start, n_frames)
+        csv_f.close()
+        summarize(duration, n, trig, src)
 
 
-def mean(xs):
-    return round(sum(xs) / len(xs), 1) if xs else None
+def summarize(duration, n, trig, src):
+    rows = state["rows"]
+    mean = lambda xs: round(float(np.mean(xs)), 1) if xs else None
+    s = {
+        "policy": args.policy,
+        "threshold": args.sem_th if args.policy == "semantic" else args.diff_th,
+        "input": args.video or "camera",
+        "duration_s": round(duration, 1),
+        "frames": n,
+        "vlm_calls": len(rows),
+        "vlm_errors": state["errors"],
+        "call_ratio_percent": round(100 * len(rows) / n, 3) if n else None,
+        "avg_event_to_log_s": mean([r["lat"] for r in rows]),
+        "avg_prompt_ms": mean([r["prompt_ms"] for r in rows if r["prompt_ms"] is not None]),
+        "avg_predicted_ms": mean([r["predicted_ms"] for r in rows if r["predicted_ms"] is not None]),
+        "avg_request_ms": mean([r["request_ms"] for r in rows]),
+        "text_bytes": sum(len(r["text"].encode()) for r in rows),
+        "video_bytes_estimate": int((np.mean([r["jpg_bytes"] for r in rows]) if rows else 0) * n),
+    }
+    if isinstance(trig, SemanticTrigger) and trig.emb.ms:
+        s["mobilenet_ms"] = mean(trig.emb.ms)
+    if isinstance(src, VideoSource):
+        s["replay_max_lag_s"] = round(src.lag, 2)
+    if s["text_bytes"]:
+        s["data_reduction_x"] = round(s["video_bytes_estimate"] / s["text_bytes"])
 
+    gt_path = os.path.join(os.path.expanduser(args.video), "gt.csv") if args.video else None
+    if gt_path and os.path.exists(gt_path):
+        with open(gt_path) as f:
+            gt = [(int(r["event"]), float(r["t_sec"]), r["kind"]) for r in csv.DictReader(f)]
+        sent = [r["t_sent"] for r in rows]
+        used, per = set(), []
+        for i, (eid, te, kind) in enumerate(gt):
+            t_next = gt[i + 1][1] if i + 1 < len(gt) else 1e9
+            j = next((j for j, tt in enumerate(sent) if j not in used and te <= tt < min(te + args.window, t_next)), None)
+            if j is not None:
+                used.add(j)
+            per.append({"event": eid, "kind": kind,
+                        "call_delay_s": None if j is None else round(sent[j] - te, 1),
+                        "log_delay_s": None if j is None else round(rows[j]["t_logged"] - te, 1),
+                        "text": None if j is None else rows[j]["text"]})
+        s["gt_detected"] = f"{sum(p['call_delay_s'] is not None for p in per)}/{len(gt)}"
+        s["per_event"] = per
 
-def write_summary(duration, n_frames):
-    with lock:
-        calls = state["calls"]
-        avg_jpg = mean(stats["jpg_bytes"]) or 0
-        summary = {
-            "duration_s": round(duration, 1),
-            "frames": n_frames,
-            "avg_fps": round(n_frames / duration, 1) if duration else None,
-            "vlm_calls": calls,
-            "vlm_errors": state["errors"],
-            "call_ratio_percent": round(100 * calls / n_frames, 3) if n_frames else None,
-            "avg_event_to_log_s": mean(stats["latency"]),
-            "avg_prompt_ms (image+question)": mean(stats["prompt_ms"]),
-            "avg_predicted_ms (text generation)": mean(stats["predicted_ms"]),
-            "avg_request_ms": mean(stats["wall_ms"]),
-            "text_log_bytes": stats["text_bytes"],
-            "video_bytes_estimate (all frames as JPEG)": int(avg_jpg * n_frames),
-        }
-    if summary["text_log_bytes"]:
-        summary["data_reduction_x"] = round(
-            summary["video_bytes_estimate (all frames as JPEG)"] / summary["text_log_bytes"])
-    with open(SUMMARY_PATH, "w") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
+    with open(os.path.join(OUT, "summary.json"), "w") as f:
+        json.dump(s, f, indent=2, ensure_ascii=False)
     print("\n===== summary =====")
-    for k, v in summary.items():
-        print(f"{k}: {v}")
-    print(f"saved: {CSV_PATH}\n       {SUMMARY_PATH}")
+    for k, v in s.items():
+        if k != "per_event":
+            print(f"{k}: {v}")
+    for pe in s.get("per_event", []):
+        d = "-" if pe["call_delay_s"] is None else f"call +{pe['call_delay_s']}s, log +{pe['log_delay_s']}s"
+        print(f"  E{pe['event']} {pe['kind']:<10} {d:<26} {pe['text'] or ''}")
+    print(f"saved: {OUT}")
 
 
 if __name__ == "__main__":
