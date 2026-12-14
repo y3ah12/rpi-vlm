@@ -1,0 +1,71 @@
+{
+  "policy": "semantic",
+  "threshold": 0.3,
+  "capture_delay_s": 2.0,
+  "input": "sessions/20261211_162652",
+  "duration_s": 108.0,
+  "frames": 1628,
+  "vlm_calls": 7,
+  "vlm_errors": 0,
+  "call_ratio_percent": 0.43,
+  "avg_event_to_log_s": 14.4,
+  "avg_prompt_ms": 11223.3,
+  "avg_predicted_ms": 486.3,
+  "avg_request_ms": 11738.9,
+  "text_bytes": 472,
+  "video_bytes_estimate": 32568837,
+  "mobilenet_ms": 34.4,
+  "replay_max_lag_s": 0.19,
+  "data_reduction_x": 69002,
+  "gt_detected": "5/6",
+  "per_event": [
+    {
+      "event": 1,
+      "kind": "discrete",
+      "detect_delay_s": 1.6,
+      "call_delay_s": 3.6,
+      "log_delay_s": 15.4,
+      "text": "A white and blue Apple device is placed on a flat surface."
+    },
+    {
+      "event": 2,
+      "kind": "discrete",
+      "detect_delay_s": 3.5,
+      "call_delay_s": 5.5,
+      "log_delay_s": 17.2,
+      "text": "Two smartphones are placed on a table, one on the left side and the other on the right side."
+    },
+    {
+      "event": 3,
+      "kind": "continuous",
+      "detect_delay_s": 3.7,
+      "call_delay_s": 5.8,
+      "log_delay_s": 17.9,
+      "text": "A hand is holding a white piece of paper, possibly for a project or demonstration."
+    },
+    {
+      "event": 4,
+      "kind": "continuous",
+      "detect_delay_s": 1.3,
+      "call_delay_s": 3.4,
+      "log_delay_s": 15.5,
+      "text": "A hand holding a smartphone with a face on it."
+    },
+    {
+      "event": 5,
+      "kind": "discrete",
+      "detect_delay_s": null,
+      "call_delay_s": null,
+      "log_delay_s": null,
+      "text": null
+    },
+    {
+      "event": 6,
+      "kind": "discrete",
+      "detect_delay_s": 1.5,
+      "call_delay_s": 3.6,
+      "log_delay_s": 14.9,
+      "text": "A white smartphone is placed on a wooden surface."
+    }
+  ]
+}

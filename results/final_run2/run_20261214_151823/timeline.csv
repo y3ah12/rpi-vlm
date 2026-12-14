@@ -1,0 +1,8 @@
+t_event_s,t_detect_s,t_sent_s,t_logged_s,event_to_log_s,score,prompt_ms,predicted_ms,request_ms,text
+0.04,0.04,2.10,13.36,13.32,0.000,10847.352,350.417,11228,A close-up shot of a gray surface with a small shadow.
+12.91,13.58,15.63,27.40,14.49,0.967,11152.764,551.918,11733,A white and blue Apple device is placed on a flat surface.
+30.16,30.49,32.55,44.21,14.05,0.820,11007.244,579.912,11620,"Two smartphones are placed on a table, one on the left side and the other on the right side."
+45.42,45.75,47.81,59.88,14.46,0.902,11465.591,534.168,12032,"A hand is holding a white piece of paper, possibly for a project or demonstration."
+61.01,61.34,63.40,75.51,14.50,0.856,11672.962,366.653,12070,A hand holding a smartphone with a face on it.
+73.61,75.60,77.66,89.84,16.23,0.684,11387.951,728.192,12143,"A person is holding a smartphone with a red screen, possibly displaying a video or a photo."
+94.18,94.51,96.56,107.95,13.77,0.647,11029.052,292.994,11347,A white smartphone is placed on a wooden surface.
