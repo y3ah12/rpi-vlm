@@ -1,0 +1,8 @@
+t_event_s,t_detect_s,t_sent_s,t_logged_s,event_to_log_s,score,prompt_ms,predicted_ms,request_ms,text
+0.04,0.04,4.09,15.70,15.65,0.000,10905.591,635.752,11573,A close-up of a white surface with a faint shadow.
+12.91,15.90,19.95,31.41,18.50,0.935,11123.822,281.854,11431,A white mouse is placed on a white surface.
+30.16,31.48,35.53,47.31,17.15,0.313,11317.664,398.983,11743,The image shows two white iPhones on a wooden surface.
+45.75,47.41,51.45,63.60,17.85,0.840,11457.445,620.133,12105,A person is drawing on a piece of paper with a pen.
+47.74,63.66,67.71,79.69,31.95,0.956,11573.485,330.648,11938,A person is holding a smartphone with a camera app.
+78.59,79.91,83.96,95.93,17.35,0.554,11645.402,265.738,11937,Two white smartphones are placed on a wooden surface.
+95.84,96.17,100.21,110.96,15.13,0.460,10531.082,154.594,10715,A white smartphone is placed on a wooden surface.
