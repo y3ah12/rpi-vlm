@@ -1,0 +1,8 @@
+t_event_s,t_detect_s,t_sent_s,t_logged_s,event_to_log_s,score,prompt_ms,predicted_ms,request_ms,text
+0.04,0.04,2.10,9.90,9.85,0.000,7386.054,348.715,7762,A close-up shot of a gray surface with a small shadow.
+12.91,13.24,15.30,23.38,10.47,0.966,7784.962,224.249,8037,A white mouse is placed on a table.
+30.16,30.49,32.55,41.42,11.27,0.819,8356.695,459.336,8841,"Two smartphones are placed on a table, one on the left side and the other on the right side."
+45.75,46.08,48.13,57.69,11.95,0.854,9210.001,284.625,9521,A person is drawing on a piece of paper with a pen.
+52.38,58.02,60.08,70.60,18.22,0.991,10255.902,200.517,10482,A person is using a phone on a table.
+62.66,70.63,72.68,83.81,21.14,0.999,10679.612,380.418,11086,A person is holding a smartphone with a pink screen.
+80.91,83.89,85.95,97.01,16.10,0.708,10738.38,259.021,11022,The image shows two smartphones on a wooden surface.
