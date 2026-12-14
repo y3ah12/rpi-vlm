@@ -1,0 +1,289 @@
+﻿session,event,kind,instruction,policy,call_t,delay_s,frame_file,caption,judge,reason
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",periodic,19.0,7.0,20261211_145331_f00286.jpg,A white Apple device is placed on a wooden surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",periodic,29.1,2.1,20261211_145331_f00437.jpg,A hand is holding a white device on a wooden surface.,부분,device로만
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",periodic,49.1,7.1,20261211_145331_f00739.jpg,A person is using a white smartphone to make a drawing on a piece of paper.,부분,"쓰기는 맞음, 펜을 휴대폰으로"
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",periodic,69.1,9.1,20261211_145331_f01041.jpg,"A hand is holding a smartphone and a pen, and a piece of paper.",정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",periodic,79.2,1.2,20261211_145331_f01192.jpg,"A person is holding a smartphone with a stylus, and a piece of paper on a table.",오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",periodic,99.2,6.2,20261211_145331_f01494.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5,16.2,4.2,20261211_145331_f00244.jpg,A blue and white device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5,29.9,2.9,20261211_145331_f00450.jpg,A hand is holding a white smartphone and a white mouse on a table.,정확,휴대폰·마우스 모두 맞음
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5,,,,(missed),미검출,
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5,68.1,8.1,20261211_145331_f01025.jpg,"A person is holding a smartphone and a pen, possibly for a project or demonstration.",정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5,86.0,8.0,20261211_145331_f01296.jpg,The image shows two smartphones on a table.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5,16.2,4.2,20261211_145331_f00244.jpg,A blue and white device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5,29.9,2.9,20261211_145331_f00450.jpg,A hand is holding a white smartphone and a white mouse on a table.,정확,휴대폰·마우스 모두 맞음
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5,48.4,6.4,20261211_145331_f00728.jpg,"A hand is holding a sheet of paper, possibly for a project or demonstration.",부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5,62.4,2.4,20261211_145331_f00940.jpg,A person is using a stylus to draw on a piece of paper.,오류,휴대폰 조작 아님
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5,85.5,7.5,20261211_145331_f01287.jpg,The image shows two white smartphones on a table.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5,16.3,4.3,20261211_145331_f00245.jpg,A white and blue device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5,33.6,6.6,20261211_145331_f00505.jpg,The image shows two smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5,44.2,2.2,20261211_145331_f00665.jpg,A person is using a white sheet of paper to make a drawing on a table.,정확,종이에 쓰기/그리기
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5,66.7,6.7,20261211_145331_f01005.jpg,"A person is holding a smartphone and a pen, possibly for a call or recording.",정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5,81.3,3.3,20261211_145331_f01225.jpg,A person is using a stylus on a table.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",periodic,20.1,8.1,20261211_162652_f00302.jpg,A white mouse is placed on a table.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",periodic,30.1,3.1,20261211_162652_f00453.jpg,"A person is holding a white iPhone in their hand, and a blue towel is placed beside it.",부분,device로만
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",periodic,50.1,8.1,20261211_162652_f00755.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",periodic,60.1,0.1,20261211_162652_f00906.jpg,A person is using a white smartphone on a table.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",periodic,80.2,2.2,20261211_162652_f01208.jpg,A person is holding a white device and a pen on a table.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",periodic,100.2,7.2,20261211_162652_f01510.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5,15.6,3.6,20261211_162652_f00235.jpg,A white and blue Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5,31.4,4.4,20261211_162652_f00472.jpg,A person is holding two white smartphones on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5,47.2,5.2,20261211_162652_f00711.jpg,"A hand holding a piece of paper, possibly for a presentation or a presentation slide.",부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5,,,,(missed),미검출,
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5,78.4,0.4,20261211_162652_f01181.jpg,"A person is holding a smartphone with a camera lens, displaying a photo on the screen.",오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5,94.8,1.8,20261211_162652_f01428.jpg,"A hand is holding a white smartphone, possibly for a demonstration or to show off its features.",부분,손이 남음
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5,15.6,3.6,20261211_162652_f00235.jpg,A white and blue Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5,31.4,4.4,20261211_162652_f00472.jpg,A person is holding two white smartphones on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5,47.2,5.2,20261211_162652_f00711.jpg,"A hand holding a piece of paper, possibly for a presentation or a presentation slide.",부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5,61.3,1.3,20261211_162652_f00923.jpg,"A person's hand is holding a white object, possibly a phone, on a table.",부분,white object로만
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5,82.4,4.4,20261211_162652_f01241.jpg,The image shows two smartphones on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5,13.3,1.3,20261211_162652_f00200.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5,30.6,3.6,20261211_162652_f00460.jpg,A person is holding two white Apple devices on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5,46.5,4.5,20261211_162652_f00700.jpg,A person is using a white paper to make a design on a wooden table.,부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5,61.4,1.4,20261211_162652_f00925.jpg,A hand is holding a white device with a camera on it.,부분,device로만
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5,80.6,2.6,20261211_162652_f01215.jpg,"A hand is holding a white device, possibly a smartphone, on a table.",오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5,,,,(missed),미검출,
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",periodic,20.1,8.1,20261211_163122_f00302.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",periodic,30.1,3.1,20261211_163122_f00453.jpg,A hand is holding two white Apple devices on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",periodic,50.1,8.1,20261211_163122_f00755.jpg,A hand is writing on a piece of paper on a table.,정확,종이에 쓰기/그리기
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",periodic,60.1,0.1,20261211_163122_f00906.jpg,A person is drawing on a piece of paper with a pen.,오류,휴대폰 조작 아님
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",periodic,80.2,2.2,20261211_163122_f01208.jpg,A hand is holding a white smartphone and a white pen on a table.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",periodic,100.2,7.2,20261211_163122_f01510.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5,15.6,3.6,20261211_163122_f00234.jpg,A person is using a white object to interact with it.,부분,물체를 device/object로만
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5,29.6,2.6,20261211_163122_f00446.jpg,A hand is holding two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5,,,,(missed),미검출,
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5,,,,(missed),미검출,
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5,84.2,6.2,20261211_163122_f01268.jpg,The image shows two smartphones on a table.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5,98.2,5.2,20261211_163122_f01480.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5,15.6,3.6,20261211_163122_f00234.jpg,A person is using a white object to interact with it.,부분,물체를 device/object로만
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5,29.6,2.6,20261211_163122_f00446.jpg,A hand is holding two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5,48.8,6.8,20261211_163122_f00735.jpg,A person is using a white iPhone to make a drawing on a piece of paper.,부분,"쓰기는 맞음, 펜을 휴대폰으로"
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5,65.5,5.5,20261211_163122_f00987.jpg,A person is holding a phone in their hand.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5,79.6,1.6,20261211_163122_f01199.jpg,A hand holding a white mouse is holding a white pen.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5,93.7,0.7,20261211_163122_f01411.jpg,The image shows two smartphones placed on a surface.,오류,아직 두 물체가 있음(사건 전 상태)
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5,14.3,2.3,20261211_163122_f00215.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5,29.2,2.2,20261211_163122_f00440.jpg,"A person is holding a white iPhone in their hand, and a white mouse is placed next to it.",정확,휴대폰·마우스 모두 맞음
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5,46.5,4.5,20261211_163122_f00700.jpg,A hand is touching a white surface with two white devices on it.,오류,쓰기와 무관한 설명
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5,61.4,1.4,20261211_163122_f00925.jpg,A hand is holding a white stylus and a white iPhone.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5,83.3,5.3,20261211_163122_f01255.jpg,"Two smartphones are placed on a table, one on the left side and the other on the right side.",부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5,94.2,1.2,20261211_163122_f01420.jpg,A hand is touching a white smartphone on a wooden surface.,부분,손이 남음
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+2s,18.4,6.4,20261211_145331_f00276.jpg,A white Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+4s,20.4,8.4,20261211_145331_f00306.jpg,A white Apple mouse is placed on a flat surface.,정확,mouse
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+2s,35.6,8.6,20261211_145331_f00536.jpg,The image shows two smartphones on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+4s,37.6,10.6,20261211_145331_f00566.jpg,"The image shows two smartphones on a table, one with a camera and the other with a mouse.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+2s,46.2,4.2,20261211_145331_f00696.jpg,A bathroom with a toilet and a sink.,오류,쓰기와 무관한 설명
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+4s,48.2,6.2,20261211_145331_f00726.jpg,"A person is holding a white and black device, likely a smartphone, on a wooden surface.",오류,쓰기와 무관한 설명
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+2s,68.8,8.8,20261211_145331_f01036.jpg,A hand holding a smartphone with a stylus and a pen.,정확,휴대폰을 듦
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+4s,70.8,10.8,20261211_145331_f01066.jpg,A hand holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+2s,83.4,5.4,20261211_145331_f01256.jpg,A person is using a pencil to draw on a piece of paper.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+4s,85.4,7.4,20261211_145331_f01286.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+2s,,,,(missed),미검출,
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+4s,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+2s,15.4,3.4,20261211_162652_f00231.jpg,A white mouse is placed on a white surface.,정확,mouse
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+4s,17.4,5.4,20261211_162652_f00261.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+2s,32.6,5.6,20261211_162652_f00491.jpg,"Two smartphones are placed on a table, one on the left side and the other on the right side.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+4s,34.6,7.6,20261211_162652_f00521.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+2s,48.5,6.5,20261211_162652_f00731.jpg,A person is drawing on a piece of paper with a pencil.,정확,종이에 쓰기/그리기
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+4s,50.5,8.5,20261211_162652_f00761.jpg,A person is writing on a piece of paper with a stylus.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+2s,63.5,3.5,20261211_162652_f00956.jpg,A person is holding a smartphone displaying a clock on the screen.,정확,휴대폰을 듦
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+4s,65.5,5.5,20261211_162652_f00986.jpg,A person is holding a phone with a pink screen and a white object.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+2s,82.7,4.7,20261211_162652_f01246.jpg,Two smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+4s,84.7,6.7,20261211_162652_f01276.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+2s,,,,(missed),미검출,
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+4s,,,,(missed),미검출,
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+2s,16.4,4.4,20261211_163122_f00246.jpg,A person is using a white object to press on a surface.,부분,물체를 device/object로만
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.5+4s,18.4,6.4,20261211_163122_f00276.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+2s,31.3,4.3,20261211_163122_f00471.jpg,The image shows two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.5+4s,33.3,6.3,20261211_163122_f00501.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+2s,48.5,6.5,20261211_163122_f00731.jpg,A person is writing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.5+4s,50.5,8.5,20261211_163122_f00761.jpg,A person is writing on a white sheet of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+2s,63.5,3.5,20261211_163122_f00956.jpg,A person is holding a pink smartphone displaying the time 4:32.,정확,휴대폰을 듦
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.5+4s,65.5,5.5,20261211_163122_f00986.jpg,A person is holding a smartphone with a camera lens.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+2s,85.4,7.4,20261211_163122_f01286.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.5+4s,87.3,9.3,20261211_163122_f01316.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+2s,96.3,3.3,20261211_163122_f01451.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.5+4s,98.3,5.3,20261211_163122_f01481.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3,16.4,4.4,20261211_145331_f00246.jpg,A white and blue electronic device is placed on a surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3,29.3,2.3,20261211_145331_f00441.jpg,A hand is holding a white smartphone and a white mouse on a table.,정확,휴대폰·마우스 모두 맞음
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3,44.2,2.2,20261211_145331_f00666.jpg,A person is using a white paper to make a paperclip.,부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3,66.7,6.7,20261211_145331_f01005.jpg,"A person is holding a smartphone and a pen, possibly for a call or recording.",정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3,81.3,3.3,20261211_145331_f01225.jpg,A person is using a stylus on a table.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7,16.4,4.4,20261211_145331_f00246.jpg,A white and blue electronic device is placed on a surface.,부분,물체를 device/object로만
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7,,,,(missed),미검출,
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7,44.9,2.9,20261211_145331_f00676.jpg,"A person's hands are holding a white phone, and a white sheet of paper is placed on a table.",부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7,61.1,1.1,20261211_145331_f00920.jpg,A person is writing on a piece of paper on a table.,오류,휴대폰 조작 아님
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7,78.7,0.7,20261211_145331_f01185.jpg,A person is holding a smartphone and a pen on a table.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3,13.4,1.4,20261211_162652_f00201.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3,30.6,3.6,20261211_162652_f00461.jpg,"A person is holding a white iPhone in their hand, and a white mouse is beside it.",정확,휴대폰·마우스 모두 맞음
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3,45.1,3.1,20261211_162652_f00680.jpg,Two white iPhones are placed on a wooden surface.,오류,쓰기와 무관한 설명
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3,67.0,7.0,20261211_162652_f01010.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3,81.6,3.6,20261211_162652_f01230.jpg,A hand is moving a piece of paper on a table.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3,94.3,1.3,20261211_162652_f01421.jpg,A hand is holding a white smartphone on a wooden surface.,부분,손이 남음
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7,13.4,1.4,20261211_162652_f00201.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7,32.9,5.9,20261211_162652_f00496.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7,46.8,4.8,20261211_162652_f00705.jpg,A hand holding a white and silver Apple device is laying on a table.,오류,쓰기와 무관한 설명
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7,63.1,3.1,20261211_162652_f00950.jpg,A person is holding a smartphone displaying the time 4:27.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7,,,,(missed),미검출,
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7,95.3,2.3,20261211_162652_f01436.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3,14.0,2.0,20261211_163122_f00210.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3,29.2,2.2,20261211_163122_f00440.jpg,"A person is holding a white iPhone in their hand, and a white mouse is placed next to it.",정확,휴대폰·마우스 모두 맞음
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3,46.5,4.5,20261211_163122_f00700.jpg,A hand is touching a white surface with two white devices on it.,오류,쓰기와 무관한 설명
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3,61.5,1.5,20261211_163122_f00926.jpg,A hand is holding a white stylus and a white smartphone on a table.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3,83.3,5.3,20261211_163122_f01255.jpg,"Two smartphones are placed on a table, one on the left side and the other on the right side.",부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3,99.2,6.2,20261211_163122_f01495.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7,14.3,2.3,20261211_163122_f00215.jpg,A person is holding a white object on a table.,부분,물체를 device/object로만
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7,29.9,2.9,20261211_163122_f00450.jpg,A hand is holding two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7,46.5,4.5,20261211_163122_f00700.jpg,A hand is touching a white surface with two white devices on it.,오류,쓰기와 무관한 설명
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7,61.5,1.5,20261211_163122_f00926.jpg,A hand is holding a white stylus and a white smartphone on a table.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7,83.3,5.3,20261211_163122_f01255.jpg,"Two smartphones are placed on a table, one on the left side and the other on the right side.",부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+2s,18.3,6.3,20261211_145331_f00275.jpg,A blue and white Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+4s,20.3,8.3,20261211_145331_f00305.jpg,A white computer mouse is placed on a white surface.,정확,mouse
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+2s,32.0,5.0,20261211_145331_f00481.jpg,"The image shows two smartphones on a table, one white and one silver.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+4s,34.0,7.0,20261211_145331_f00511.jpg,"The image shows two smartphones on a table, one with a camera and the other with a mouse.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+2s,,,,(missed),미검출,
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+4s,,,,(missed),미검출,
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+2s,70.1,10.1,20261211_145331_f01056.jpg,"A hand is holding a smartphone with a stylus, and a pen is placed on a piece of paper.",정확,휴대폰을 듦
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+4s,72.1,12.1,20261211_145331_f01086.jpg,A hand holding a smartphone with a stylus and a pen.,정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+2s,88.1,10.1,20261211_145331_f01327.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+4s,90.1,12.1,20261211_145331_f01357.jpg,Two smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+2s,,,,(missed),미검출,
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+4s,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+2s,18.3,6.3,20261211_145331_f00275.jpg,A blue and white Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+4s,20.3,8.3,20261211_145331_f00305.jpg,A white computer mouse is placed on a white surface.,정확,mouse
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+2s,32.0,5.0,20261211_145331_f00481.jpg,"The image shows two smartphones on a table, one white and one silver.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+4s,34.0,7.0,20261211_145331_f00511.jpg,"The image shows two smartphones on a table, one with a camera and the other with a mouse.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+2s,50.4,8.4,20261211_145331_f00759.jpg,A person is using a stylus to draw on a piece of paper.,정확,종이에 쓰기/그리기
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+4s,52.4,10.4,20261211_145331_f00789.jpg,A person is writing on a piece of paper on a table.,정확,종이에 쓰기/그리기
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+2s,64.5,4.5,20261211_145331_f00971.jpg,A hand is holding a smartphone displaying a time on the screen.,정확,휴대폰을 듦
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+4s,66.5,6.5,20261211_145331_f01001.jpg,"A person is holding a smartphone with a pen on it, and a white paper with a red button.",정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+2s,87.5,9.5,20261211_145331_f01318.jpg,Two smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+4s,89.5,11.5,20261211_145331_f01348.jpg,The image shows two smartphones on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+2s,,,,(missed),미검출,
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+4s,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+2s,18.4,6.4,20261211_145331_f00276.jpg,A white Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+4s,20.4,8.4,20261211_145331_f00306.jpg,A white Apple mouse is placed on a flat surface.,정확,mouse
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+2s,31.3,4.3,20261211_145331_f00471.jpg,The image shows two smartphones on a flat surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+4s,33.3,6.3,20261211_145331_f00501.jpg,The image shows two smartphones on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+2s,46.2,4.2,20261211_145331_f00696.jpg,A bathroom with a toilet and a sink.,오류,쓰기와 무관한 설명
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+4s,48.2,6.2,20261211_145331_f00726.jpg,"A person is holding a white and black device, likely a smartphone, on a wooden surface.",오류,쓰기와 무관한 설명
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+2s,68.8,8.8,20261211_145331_f01036.jpg,A hand holding a smartphone with a stylus and a pen.,정확,휴대폰을 듦
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+4s,70.8,10.8,20261211_145331_f01066.jpg,A hand holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+2s,83.4,5.4,20261211_145331_f01256.jpg,A person is using a pencil to draw on a piece of paper.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+4s,85.4,7.4,20261211_145331_f01286.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+2s,,,,(missed),미검출,
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+4s,,,,(missed),미검출,
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+2s,18.4,6.4,20261211_145331_f00276.jpg,A white Apple device is placed on a flat surface.,부분,물체를 device/object로만
+20261211_145331,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+4s,20.4,8.4,20261211_145331_f00306.jpg,A white Apple mouse is placed on a flat surface.,정확,mouse
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+2s,,,,(missed),미검출,
+20261211_145331,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+4s,,,,(missed),미검출,
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+2s,46.9,4.9,20261211_145331_f00706.jpg,A white smartphone is placed on a table.,오류,쓰기와 무관한 설명
+20261211_145331,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+4s,48.9,6.9,20261211_145331_f00736.jpg,A person is using a paper to wipe a phone.,오류,쓰기와 무관한 설명
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+2s,63.2,3.2,20261211_145331_f00951.jpg,A person is using a white device on a table.,부분,device로만
+20261211_145331,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+4s,65.2,5.2,20261211_145331_f00981.jpg,A hand holding a smartphone with a pink stylus.,정확,휴대폰을 듦
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+2s,80.7,2.7,20261211_145331_f01216.jpg,"A person's hand is holding a pen, and a digital clock is beside it.",오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+4s,82.7,4.7,20261211_145331_f01246.jpg,A person is using a pen to write on a piece of paper.,오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+2s,,,,(missed),미검출,
+20261211_145331,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+4s,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+2s,17.7,5.7,20261211_162652_f00266.jpg,A blue mouse sits on a table.,정확,mouse
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+4s,19.7,7.7,20261211_162652_f00296.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+2s,33.4,6.4,20261211_162652_f00503.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+4s,35.4,8.4,20261211_162652_f00533.jpg,The image shows two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+2s,49.3,7.3,20261211_162652_f00742.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+4s,51.3,9.3,20261211_162652_f00772.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+2s,,,,(missed),미검출,
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+4s,,,,(missed),미검출,
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+2s,80.4,2.4,20261211_162652_f01212.jpg,"A person's hand is holding a white device, possibly a smartphone, on a table.",오류,사건 전 상태(아직 휴대폰·펜을 든 상태)
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+4s,82.4,4.4,20261211_162652_f01242.jpg,A white smartphone sits on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+2s,96.8,3.8,20261211_162652_f01459.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+4s,98.8,5.8,20261211_162652_f01489.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+2s,17.7,5.7,20261211_162652_f00266.jpg,A blue mouse sits on a table.,정확,mouse
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+4s,19.7,7.7,20261211_162652_f00296.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+2s,33.4,6.4,20261211_162652_f00503.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+4s,35.4,8.4,20261211_162652_f00533.jpg,The image shows two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+2s,49.3,7.3,20261211_162652_f00742.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+4s,51.3,9.3,20261211_162652_f00772.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+2s,63.3,3.3,20261211_162652_f00954.jpg,A hand holding a smartphone displaying the time and date.,정확,휴대폰을 듦
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+4s,65.3,5.3,20261211_162652_f00984.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+2s,84.4,6.4,20261211_162652_f01272.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+4s,86.4,8.4,20261211_162652_f01302.jpg,The image shows two smartphones side by side on a flat surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+2s,,,,(missed),미검출,
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+4s,,,,(missed),미검출,
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+2s,15.4,3.4,20261211_162652_f00231.jpg,A white mouse is placed on a white surface.,정확,mouse
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+4s,17.4,5.4,20261211_162652_f00261.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+2s,32.6,5.6,20261211_162652_f00491.jpg,"Two smartphones are placed on a table, one on the left side and the other on the right side.",부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+4s,34.6,7.6,20261211_162652_f00521.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+2s,47.2,5.2,20261211_162652_f00711.jpg,"A hand holding a piece of paper, possibly for a presentation or a presentation slide.",부분,"종이는 맞음, 쓰기 행동 없음"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+4s,49.2,7.2,20261211_162652_f00741.jpg,A person is drawing on a piece of paper with a stylus.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+2s,69.1,9.1,20261211_162652_f01041.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+4s,71.1,11.1,20261211_162652_f01071.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+2s,83.7,5.7,20261211_162652_f01261.jpg,Two white smartphones are placed on a table.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+4s,85.7,7.7,20261211_162652_f01291.jpg,Two smartphones are placed side by side on a surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+2s,96.3,3.3,20261211_162652_f01451.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+4s,98.3,5.3,20261211_162652_f01481.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+2s,15.4,3.4,20261211_162652_f00231.jpg,A white mouse is placed on a white surface.,정확,mouse
+20261211_162652,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+4s,17.4,5.4,20261211_162652_f00261.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+2s,34.9,7.9,20261211_162652_f00526.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+4s,36.9,9.9,20261211_162652_f00556.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+2s,48.9,6.9,20261211_162652_f00736.jpg,A person is drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+4s,50.9,8.9,20261211_162652_f00766.jpg,A person drawing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+2s,65.1,5.1,20261211_162652_f00981.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+4s,67.1,7.1,20261211_162652_f01011.jpg,A person is holding a smartphone with a pink screen.,정확,휴대폰을 듦
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+2s,,,,(missed),미검출,
+20261211_162652,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+4s,,,,(missed),미검출,
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+2s,97.3,4.3,20261211_162652_f01466.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_162652,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+4s,99.3,6.3,20261211_162652_f01496.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+2s,17.6,5.6,20261211_163122_f00265.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel@5+4s,19.6,7.6,20261211_163122_f00295.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+2s,31.7,4.7,20261211_163122_f00477.jpg,The image shows two white iPhones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel@5+4s,33.7,6.7,20261211_163122_f00507.jpg,Two white iPhones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+2s,,,,(missed),미검출,
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel@5+4s,,,,(missed),미검출,
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+2s,,,,(missed),미검출,
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel@5+4s,,,,(missed),미검출,
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+2s,86.2,8.2,20261211_163122_f01299.jpg,"Two smartphones are placed on a surface, one on the right side and the other on the left side.",부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel@5+4s,88.2,10.2,20261211_163122_f01329.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+2s,100.3,7.3,20261211_163122_f01511.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel@5+4s,102.3,9.3,20261211_163122_f01541.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+2s,17.6,5.6,20261211_163122_f00265.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",pixel_to@5+4s,19.6,7.6,20261211_163122_f00295.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+2s,31.7,4.7,20261211_163122_f00477.jpg,The image shows two white iPhones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",pixel_to@5+4s,33.7,6.7,20261211_163122_f00507.jpg,Two white iPhones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+2s,50.9,8.9,20261211_163122_f00766.jpg,A person is using a white phone to wipe a white paper.,오류,쓰기와 무관한 설명
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",pixel_to@5+4s,52.9,10.9,20261211_163122_f00796.jpg,A person is using a white iPhone to make a drawing on a piece of paper.,부분,"쓰기는 맞음, 펜을 휴대폰으로"
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+2s,67.6,7.6,20261211_163122_f01018.jpg,A person is holding a smartphone with a camera lens and a sticker on it.,정확,휴대폰을 듦
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",pixel_to@5+4s,69.6,9.6,20261211_163122_f01048.jpg,A person is holding a phone and taking a photo with a camera.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+2s,81.6,3.6,20261211_163122_f01230.jpg,A white iPhone is placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",pixel_to@5+4s,83.6,5.6,20261211_163122_f01260.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+2s,95.7,2.7,20261211_163122_f01442.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",pixel_to@5+4s,97.7,4.7,20261211_163122_f01472.jpg,A white smartphone is placed on a flat surface.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+2s,16.0,4.0,20261211_163122_f00241.jpg,A person is using a mouse on a table.,정확,mouse
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.3+4s,18.0,6.0,20261211_163122_f00271.jpg,A white Apple mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+2s,31.3,4.3,20261211_163122_f00471.jpg,The image shows two white smartphones on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.3+4s,33.3,6.3,20261211_163122_f00501.jpg,Two white smartphones are placed on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+2s,48.5,6.5,20261211_163122_f00731.jpg,A person is writing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.3+4s,50.5,8.5,20261211_163122_f00761.jpg,A person is writing on a white sheet of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+2s,63.5,3.5,20261211_163122_f00956.jpg,A person is holding a pink smartphone displaying the time 4:32.,정확,휴대폰을 듦
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.3+4s,65.5,5.5,20261211_163122_f00986.jpg,A person is holding a smartphone with a camera lens.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+2s,85.4,7.4,20261211_163122_f01286.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.3+4s,87.3,9.3,20261211_163122_f01316.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+2s,101.3,8.3,20261211_163122_f01526.jpg,A white smartphone is placed on a wooden surface.,정확,휴대폰만 남음
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.3+4s,103.3,10.3,20261211_163122_f01556.jpg,A white smartphone is placed on a table.,정확,휴대폰만 남음
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+2s,16.4,4.4,20261211_163122_f00246.jpg,A person is using a white object to press on a surface.,부분,물체를 device/object로만
+20261211_163122,1,discrete,"PUT the MOUSE on the desk, then remove your hand",semantic@0.7+4s,18.4,6.4,20261211_163122_f00276.jpg,A white mouse is placed on a wooden surface.,정확,mouse
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+2s,32.0,5.0,20261211_163122_f00481.jpg,The image shows two white smartphones on a table.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,2,discrete,"PUT the PHONE next to the mouse, then remove your hand",semantic@0.7+4s,33.9,6.9,20261211_163122_f00511.jpg,Two smartphones are placed side by side on a wooden surface.,부분,"휴대폰은 맞음, 마우스를 휴대폰으로"
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+2s,48.5,6.5,20261211_163122_f00731.jpg,A person is writing on a piece of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,3,continuous,"BRING paper and pen, start WRITING - KEEP your hands moving",semantic@0.7+4s,50.5,8.5,20261211_163122_f00761.jpg,A person is writing on a white sheet of paper with a pen.,정확,종이에 쓰기/그리기
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+2s,63.5,3.5,20261211_163122_f00956.jpg,A person is holding a pink smartphone displaying the time 4:32.,정확,휴대폰을 듦
+20261211_163122,4,continuous,"Without stopping, PICK UP the PHONE and tap the screen",semantic@0.7+4s,65.5,5.5,20261211_163122_f00986.jpg,A person is holding a smartphone with a camera lens.,정확,휴대폰을 듦
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+2s,85.4,7.4,20261211_163122_f01286.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,5,discrete,"PUT DOWN phone, REMOVE paper and pen, remove your hand",semantic@0.7+4s,87.3,9.3,20261211_163122_f01316.jpg,Two white smartphones are placed on a wooden surface.,부분,"종이 치운 상태는 맞음, 마우스를 휴대폰으로/누락"
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+2s,,,,(missed),미검출,
+20261211_163122,6,discrete,"REMOVE the MOUSE, then remove your hand",semantic@0.7+4s,,,,(missed),미검출,
