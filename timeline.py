@@ -37,13 +37,15 @@ import numpy as np
 p = argparse.ArgumentParser()
 p.add_argument("--video", help="녹화 세션 폴더 (video.mp4, frames.csv). 없으면 카메라")
 p.add_argument("--policy", default="semantic", choices=["semantic", "pixel", "pixel_timeout"])
-p.add_argument("--sem-th", type=float, default=0.5)
+p.add_argument("--sem-th", type=float, default=0.3)
 p.add_argument("--sem-every", type=int, default=5)
 p.add_argument("--sem-confirm", type=int, default=2)
 p.add_argument("--diff-th", type=float, default=5.0)
 p.add_argument("--stable-th", type=float, default=4.0)
 p.add_argument("--stable-sec", type=float, default=1.0)
 p.add_argument("--max-wait", type=float, default=5.0)
+p.add_argument("--capture-delay", type=float, default=4.0,
+               help="변화 감지 후 이 시간(초)만큼 기다렸다가 그때 장면을 VLM에 보냄 (손이 빠진 장면을 찍기 위함)")
 p.add_argument("--window", type=float, default=12.0, help="정답 비교 시 사건 후 이 시간 안의 호출을 검출로 인정")
 p.add_argument("--model", default=os.path.expanduser("~/edge-vlm/models/mobilenet_v2_1.0_224.tflite"))
 p.add_argument("--server", default="http://127.0.0.1:8080/v1/chat/completions")
@@ -226,10 +228,10 @@ class PixelTrigger:
 
 # ---------------- VLM 호출 (백그라운드) ----------------
 lock = threading.Lock()
-state = {"busy": False, "entries": [], "rows": [], "errors": 0}
+state = {"busy": False, "waiting": False, "entries": [], "rows": [], "errors": 0}
 csv_f = open(os.path.join(OUT, "timeline.csv"), "w", newline="", encoding="utf-8")
 writer = csv.writer(csv_f)
-writer.writerow(["t_event_s", "t_sent_s", "t_logged_s", "event_to_log_s", "score",
+writer.writerow(["t_event_s", "t_detect_s", "t_sent_s", "t_logged_s", "event_to_log_s", "score",
                  "prompt_ms", "predicted_ms", "request_ms", "text"])
 
 
@@ -252,18 +254,18 @@ def ask_vlm(frame):
             tm.get("prompt_ms"), tm.get("predicted_ms"), (time.time() - t0) * 1000, len(jpg))
 
 
-def worker(frame, t_event, t_sent, score, clock):
+def worker(frame, t_event, t_detect, t_sent, score, clock):
     cv2.imwrite(os.path.join(OUT, "frames", f"{t_sent:07.2f}s.jpg"), frame)
     try:
         text, pms, gms, rms, nbytes = ask_vlm(frame)
         t_logged = clock()
-        row = {"t_event": t_event, "t_sent": t_sent, "t_logged": t_logged, "lat": t_logged - t_event,
+        row = {"t_event": t_event, "t_detect": t_detect, "t_sent": t_sent, "t_logged": t_logged, "lat": t_logged - t_event,
                "score": score, "prompt_ms": pms, "predicted_ms": gms, "request_ms": rms,
                "text": text, "jpg_bytes": nbytes}
         with lock:
             state["rows"].append(row)
             state["entries"].append(f"[{t_logged:6.1f}s] {text}")
-            writer.writerow([f"{t_event:.2f}", f"{t_sent:.2f}", f"{t_logged:.2f}", f"{row['lat']:.2f}",
+            writer.writerow([f"{t_event:.2f}", f"{t_detect:.2f}", f"{t_sent:.2f}", f"{t_logged:.2f}", f"{row['lat']:.2f}",
                              f"{score:.3f}", pms, gms, f"{rms:.0f}", text])
             csv_f.flush()
         print(f"[{t_logged:6.1f}s] (+{row['lat']:.1f}s, score {score:.2f}) {text}", flush=True)
@@ -282,9 +284,10 @@ def draw(frame, t, score, n, fps):
     h, w = v.shape[:2]
     with lock:
         busy, calls, entries = state["busy"], len(state["rows"]), state["entries"][-SHOW:]
+        waiting = state["waiting"]
     cv2.rectangle(v, (0, 0), (w, 26), (0, 0, 0), -1)
     th = args.sem_th if args.policy == "semantic" else args.diff_th
-    cv2.putText(v, f"{args.policy} {score:.2f}/{th:g} | VLM {'thinking' if busy else 'idle'} | "
+    cv2.putText(v, f"{args.policy} {score:.2f}/{th:g} | VLM {'waiting' if waiting else 'thinking' if busy else 'idle'} | "
                    f"calls {calls}/{n} | {fps:4.1f} fps | t {t:5.1f}s",
                 (8, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 200, 255) if busy else (180, 255, 180), 1, cv2.LINE_AA)
     lines = [l for e in entries for l in textwrap.wrap(e, 78)[:2]]
@@ -308,6 +311,7 @@ def main():
     if display:
         cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
     video, n, fps, fc, tf = None, 0, 0.0, 0, time.time()
+    pending = None                          # (사건 시작, 감지 시각, 점수): 촬영 대기 중
     print(f"policy: {args.policy} | input: {args.video or 'camera'} | out: {OUT}", flush=True)
     try:
         while True:
@@ -321,8 +325,23 @@ def main():
             if t_event is not None:
                 with lock:
                     state["busy"] = True
-                threading.Thread(target=worker, args=(frame.copy(), t_event, t, trig.score, clock),
+                if args.capture_delay > 0:          # 감지만 하고, 장면이 안정되도록 기다렸다 촬영
+                    pending = (t_event, t, trig.score)
+                    with lock:
+                        state["waiting"] = True
+                else:
+                    threading.Thread(target=worker, args=(frame.copy(), t_event, t, t, trig.score, clock),
+                                     daemon=True).start()
+            elif pending is not None and t - pending[1] >= args.capture_delay:
+                if isinstance(trig, SemanticTrigger):   # 기준 장면 = 실제로 VLM에 보낸 장면
+                    trig.ref = trig.emb(frame)
+                else:
+                    trig.ref = small_gray(frame)
+                with lock:
+                    state["waiting"] = False
+                threading.Thread(target=worker, args=(frame.copy(), pending[0], pending[1], t, pending[2], clock),
                                  daemon=True).start()
+                pending = None
             fc += 1
             if time.time() - tf >= 1:
                 fps, fc, tf = fc / (time.time() - tf), 0, time.time()
@@ -362,6 +381,7 @@ def summarize(duration, n, trig, src):
     s = {
         "policy": args.policy,
         "threshold": args.sem_th if args.policy == "semantic" else args.diff_th,
+        "capture_delay_s": args.capture_delay,
         "input": args.video or "camera",
         "duration_s": round(duration, 1),
         "frames": n,
@@ -386,7 +406,7 @@ def summarize(duration, n, trig, src):
     if gt_path and os.path.exists(gt_path):
         with open(gt_path) as f:
             gt = [(int(r["event"]), float(r["t_sec"]), r["kind"]) for r in csv.DictReader(f)]
-        sent = [r["t_sent"] for r in rows]
+        sent = [r["t_detect"] for r in rows]       # 검출 여부는 감지 시각 기준 (실험 5와 동일)
         used, per = set(), []
         for i, (eid, te, kind) in enumerate(gt):
             t_next = gt[i + 1][1] if i + 1 < len(gt) else 1e9
@@ -394,7 +414,8 @@ def summarize(duration, n, trig, src):
             if j is not None:
                 used.add(j)
             per.append({"event": eid, "kind": kind,
-                        "call_delay_s": None if j is None else round(sent[j] - te, 1),
+                        "detect_delay_s": None if j is None else round(sent[j] - te, 1),
+                        "call_delay_s": None if j is None else round(rows[j]["t_sent"] - te, 1),
                         "log_delay_s": None if j is None else round(rows[j]["t_logged"] - te, 1),
                         "text": None if j is None else rows[j]["text"]})
         s["gt_detected"] = f"{sum(p['call_delay_s'] is not None for p in per)}/{len(gt)}"
